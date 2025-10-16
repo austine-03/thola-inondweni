@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Favicon for Nondweni website -->
+<link rel="icon" type="image/jpeg" href="masp.JPEG">
+<title>Discover Nondweni</title>
+<style>
+  body {
+    box-sizing: border-box;
+  }
+  
+  /* Base Styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    color: #333;
+    transition: all 0.3s ease;
+  }
+  
+  /* Header Styles */
+  header {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  
+  header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+  
+  header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  /* Header Buttons */
+  .header-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+  }
+  
+  .header-btn {
+    cursor: pointer;
+    background: rgba(76, 175, 80, 0.9);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+  
+  .header-btn:hover {
+    background: #388e3c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  
+  /* Navigation */
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: #1b5e20;
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  
+  nav a {
+    color: white;
+    margin: 0.5rem 1rem;
+    font-weight: 600;
+    padding: 0.7rem 1.5rem;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  nav a:hover {
+    background: #4caf50;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+  }
+  
+  /* Section Styles */
+  section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-bottom: 1px solid rgba(46, 125, 50, 0.2);
+  }
+  
+  h2 {
+    color: #2e7d32;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    text-align: center;
+    position: relative;
+  }
+  
+  h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #4caf50, #2e7d32);
+    border-radius: 2px;
+  }
+  
+  h3 {
+    color: #1b5e20;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+  
+  p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+  
+  /* Card Styles */
+  .card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border-left: 5px solid #4caf50;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  }
+  
+  /* Weather Widget */
+  .weather-widget {
+    background: linear-gradient(135deg, #81c784 0%, #4caf50 100%);
+    color: white;
+    text-align: center;
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+  
+  .weather-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  
+  .weather-item {
+    background: rgba(255,255,255,0.2);
+    padding: 1rem;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+  }
+  
+  /* Gallery Styles */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  
+  .gallery-item {
+    background: #f1f8e9;
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+  
+  .gallery-item:hover {
+    border-color: #4caf50;
+    transform: scale(1.05);
+  }
+  
+  .gallery-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  
+  /* Map Container */
+  .map-container {
+    background: white;
+    border-radius: 15px;
+    padding: 1rem;
+    margin: 2rem 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+  
+  .map-placeholder {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    height: 400px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #2e7d32;
+    border: 2px dashed #4caf50;
+  }
+  
+  /* Distance Calculator */
+  .distance-calculator {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+  
+  .calc-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1rem;
+    align-items: end;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #2e7d32;
+  }
+  
+  input, select {
+    padding: 0.8rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  input:focus, select:focus {
+    outline: none;
+    border-color: #4caf50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+  }
+  
+  .calc-btn {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .calc-btn:hover {
+    background: #388e3c;
+    transform: translateY(-2px);
+  }
+  
+  .result {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f1f8e9;
+    border-radius: 8px;
+    border-left: 4px solid #4caf50;
+    display: none;
+  }
+  
+  /* Footer */
+  footer {
+    background: linear-gradient(135deg, #1b5e20 0%, #0d3f0f 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem;
+    margin-top: 4rem;
+  }
+  
+  /* Dark Mode */
+  body.dark {
+    background: linear-gradient(135deg, #121212 0%, #1e1e1e 100%);
+    color: #e0e0e0;
+  }
+  
+  body.dark .card {
+    background: #2d2d2d;
+    color: #e0e0e0;
+    border-left-color: #4caf50;
+  }
+  
+  body.dark .gallery-item {
+    background: #2d2d2d;
+    color: #e0e0e0;
+  }
+  
+  body.dark .map-container,
+  body.dark .distance-calculator {
+    background: #2d2d2d;
+  }
+  
+  body.dark input,
+  body.dark select {
+    background: #3d3d3d;
+    color: #e0e0e0;
+    border-color: #555;
+  }
+  
+  body.dark .result {
+    background: #2d4a2d;
+    color: #e0e0e0;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    header h1 {
+      font-size: 2rem;
+    }
+    
+    .header-controls {
+      position: static;
+      margin-top: 2rem;
+      justify-content: center;
+    }
+    
+    .calc-form {
+      grid-template-columns: 1fr;
+    }
+    
+    nav {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    section {
+      padding: 2rem 1rem;
+    }
+  }
+.weather-container {
+      background: rgba(0, 0, 0, 0.55);
+      width: 380px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .weather-image img {
+      width: 120px;
+      height: 120px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .weather-info h2 {
+      font-size: 24px;
+      text-transform: capitalize;
+    }
+
+    .weather-info h1 {
+      font-size: 48px;
+      margin-top: 5px;
+    }
+
+    .location {
+      font-size: 16px;
+      margin-top: 5px;
+    }
+
+    .updated {
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .sunrise-sunset {
+      margin-top: 10px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .forecast {
+      margin-top: 15px;
+      border-top: 1px solid rgba(255,255,255,0.3);
+      padding-top: 10px;
+    }
+
+    .day {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .day img { width: 35px; height: 35px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-controls">
+    <button class="header-btn" id="langToggle">🌍 Zulu</button>
+    <button class="header-btn" id="darkToggle">🌙 Dark</button>
+  </div>
+  <h1 data-en="Discover Nondweni" data-zu="Thola iNondweni">Discover Nondweni</h1>
+  <p data-en="Green grasslands, rich history, vibrant community life" data-zu="Izimfunda eziluhlaza, umlando ocebile, impilo yomphakathi ephilayo">Green grasslands, rich history, vibrant community life</p>
+</header>
+
+
+
+<!-- About Section -->
+<section id="about">
+  <h2 data-en="About Nondweni" data-zu="Mayelana neNondweni">About Nondweni</h2>
+  
+  <div class="card">
+    <h3 data-en="Settlement & History" data-zu="Idolobha Nomlando">Settlement & History</h3>
+    <p data-en="The name 'Nondweni' refers both to the settlement in KwaZulu-Natal and the ancient Nondweni Greenstone Complex, a highly deformed and metamorphosed geological formation of great tectonic importance." 
+       data-zu="Igama elithi 'Nondweni' libhekisela kokubili idolobha eliseKwaZulu-Natal kanye neNondweni Greenstone Complex, okuyindawo yamatshe yakudala ephinde yashintshwa kakhulu, ebaluleke kakhulu kwezokwakheka komhlaba.">
+      The name 'Nondweni' refers both to the settlement in KwaZulu-Natal and the ancient Nondweni Greenstone Complex, a highly deformed and metamorphosed geological formation of great tectonic importance.
+    </p>
+    
+    <p data-en="Nondweni, the settlement, is part of the Nqutu Local Municipality in the uMzinyathi District. Historically, it was used to house families evicted from 'Black Spots' and white-owned farms during the apartheid era.In 1976, a 'closer settlement' informally called 'Tin Town' was established, providing plots of land and temporary prefabricated huts to the residents." 
+       data-zu="INondweni, idolobha, liyingxenye kaMasipala waseNqutu esifundeni sase-uMzinyathi. Ngokomlando, lasetshenziswa ukuhlalisa imindeni eyaxoshwa ezindaweni ezazibizwa ngokuthi 'Black Spots' nasemapulazini abantu abamhlophe ngesikhathi sobandlululo.Ngo-1976, kwakhiwa indawo yokuhlala ebizwa ngokungaqondile ngokuthi 'Tin Town', inikezela ngamapulazi nezindlu ezakhiwe ngaphambilini kubahlali.">
+      Nondweni, the settlement, is part of the Nqutu Local Municipality in the uMzinyathi District. Historically, it was used to house families evicted from 'Black Spots' and white-owned farms during the apartheid era.In 1976, a 'closer settlement' informally called 'Tin Town' was established, providing plots of land and temporary prefabricated huts to the residents.
+    </p>
+  </div>
+  
+  <div class="card">
+    <h3 data-en="Unity Significance" data-zu="Ukubaluleka Kokubambisana">Unity Significance</h3>
+
+<!-- Animated Photo Slideshow -->
+  <div class="slideshow-container" style="position:relative; max-width:90%; margin:auto; margin-top:2rem; border-radius:10px; overflow:hidden; box-shadow:0 0 15px rgba(0,0,0,0.3);">
+    <img class="slides" src="non.JPEG" style="width:100%; display:block; border-radius:10px;">
+    <img class="slides" src="non3.JPEG" style="width:100%; display:none; border-radius:10px;">
+    <img class="slides" src="non2.JPEG" style="width:100%; display:none; border-radius:10px;">
+    <p style="position:absolute; bottom:5px; left:10px; color:white; background:rgba(0,0,0,0.5); padding:5px 10px; border-radius:5px;" 
+       data-en="Sihle Nkosi" 
+       data-zu="Sihle Nkosi">sihle nkosi</p>
+  </div>
+
+    <p data-en="Despite being divided into different sections, the people of Nondweni maintain a strong sense of unity. They participate in sports, festivals, and community projects. Nondweni continues to grow, and residents creatively overcome challenges like limited services and employment." 
+       data-zu="Noma behlukaniswe ngezigaba ezihlukene, abantu baseNondweni bagcina umoya wobumbano oqinile. Bahlanganyela emidlalweni, emikhosini, nasezinhlelweni zomphakathi.
+INondweni iyaqhubeka nokukhula, futhi abahlali bayayinqoba ngokuhlakanipha imisebenzi emincane nezinsizakalo ezilinganiselwe.">
+      Despite being divided into different sections, the people of Nondweni maintain a strong sense of unity. They participate in sports, festivals, and community projects. Nondweni continues to grow, and residents creatively overcome challenges like limited services and employment.
+    </p>
+  </div>
+</section>
+
+<!-- Location Section -->
+<section id="location">
+
+<!-- Section: Map -->
+<section id="map">
+  <h2 data-en="Come visit us" data-zu="woza uzovakasha">come visit us</h2>
+  <div class="map">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3301.123456789!2d30.80476!3d-28.19908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ef1cbc13818d33b%3A0x91c768c8bc93a0d9!2sNondweni%2C%20Nqutu%2C%20KwaZulu-Natal%2C%20South%20Africa!5e0!3m2!1sen!2sza!4v1692780000000!5m2!1sen!2sza" 
+      width="100%" 
+      height="450" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+
+  
+  <div class="card">
+    <h3 data-en="Geographic Details" data-zu="Imininingwane Yendawo">Geographic Details</h3>
+    <p data-en="Located in the heart of KwaZulu-Natal, Nondweni sits within the uMzinyathi District Municipality. The area is characterized by rolling grasslands, scattered settlements, and rich agricultural potential." 
+       data-zu="Itholakala enhliziyweni yeKwaZulu-Natal, iNondweni imi ngaphakathi koMasipala wesiFunda sase-uMzinyathi. Le ndawo ibonakala ngezimfunda eziwelayo, imizi ehlakazekile, kanye namandla amakhulu ezolimo.">
+      Located in the heart of KwaZulu-Natal, Nondweni sits within the uMzinyathi District Municipality. The area is characterized by rolling grasslands, scattered settlements, and rich agricultural potential.
+    </p>
+  </div>
+  
+
+
+<!-- Weather Section -->
+<section id="weather">
+  <h2 data-en="Weather & Climate" data-zu="Isimo Sezulu Nesimo Sezulu">Weather & Climate</h2>
+  
+  <div class="weather-container">
+    <div class="weather-image">
+      <img id="weather-icon" src="" alt="Weather Icon" />
+    </div>
+    <div class="weather-info">
+      <h2 id="weather-name">Loading...</h2>
+      <h1 id="temperature">--°C</h1>
+      <p class="location">Nondweni, Nqutu</p>
+      <p id="local-time" style="font-size:13px;"></p>
+      <div class="sunrise-sunset">
+        <span>🌅 <span id="sunrise-time">--:--</span></span>
+        <span>🌇 <span id="sunset-time">--:--</span></span>
+      </div>
+      <p class="updated" id="updated-time"></p>
+    </div>
+    <div class="forecast" id="forecast"></div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery">
+  <h2 data-en="Explore Nondweni" data-zu="Hlola iNondweni">Explore Nondweni</h2>
+  
+
+
+  <div class="gallery">
+    <div class="gallery-item">
+      <div class="gallery-icon" style="text-align: center;">
+    <img src="cows.JPEG" 
+         alt="Nondweni Agriculture Icon" 
+         style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; display: inline-block;">
+</div>
+      <h3 data-en="Grasslands" data-zu="Izimfunda">Grasslands</h3>
+      <p data-en="Vast rolling grasslands perfect for livestock and agriculture" data-zu="Izimfunda ezinkulu eziwelayo ezilungele izifuyo nezolimo">Vast rolling grasslands perfect for livestock and agriculture</p>
+    </div>
+    
+    <div class="gallery-item">
+      <div class="gallery-icon" style="text-align: center;">
+    <img src="non.JPEG" 
+         alt="Nondweni Agriculture Icon" 
+         style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; display: inline-block;">
+</div>
+      <h3 data-en="Community" data-zu="Umphakathi">Community</h3>
+      <p data-en="Vibrant rural communities with rich cultural heritage" data-zu="Imiphakathi yasemakhaya ephilayo enamasiko acebile">Vibrant rural communities with rich cultural heritage</p>
+    </div>
+    
+    <div class="gallery-item">
+      <div class="gallery-icon" style="text-align: center;">
+    <img src="mpe.JPEG" 
+         alt="Nondweni Agriculture Icon" 
+         style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; display: inline-block;">
+</div>
+      <h3 data-en="Sport" data-zu="Ezemidlalo">Sport</h3>
+      <p data-en="Exciting fields and arenas with stunning sports action" data-zu="Izinkundla nezinkundla zemidlalo ezinhle ezinezibukelwano ezimangalisayo zemidlalo">Exciting fields and arenas with stunning sports action</p>
+    </div>
+    
+    <div class="gallery-item">
+      <div class="gallery-icon" style="text-align: center;">
+    <img src="goa.jpeg" 
+         alt="Nondweni Agriculture Icon" 
+         style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; display: inline-block;">
+</div>
+      <h3 data-en="Agriculture" data-zu="Ezolimo">Agriculture</h3>
+      <p data-en="Traditional farming and cattle ranching activities" data-zu="Ukulima kwendabuko nokufuya izinkomo">Traditional farming and cattle ranching activities</p>
+    </div>
+    
+    
+    
+    <div class="gallery-item">
+      <div class="gallery-icon" style="text-align: center;">
+    <img src="konk.jpeg" 
+         alt="Nondweni Agriculture Icon" 
+         style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; display: inline-block;">
+</div>
+      <h3 data-en="Entertainment" data-zu="Ezokuncebeleka">Entertainment</h3>
+      <p data-en="Vibrant music , sport and performances in a lively entertainment scene" data-zu="Umculo onamandla nezinhlelo zokuzijabulisa eziphilayo endaweni yokuzijabulisa ephilayo">Vibrant music ,sport and performances in a lively entertainment scene</p>
+    </div>
+  </div>
+</section>
+
+<!-- Interesting Facts Section -->
+<section id="facts">
+  <h2 data-en="Interesting Facts" data-zu="Izinto Ezithakazelisayo">Interesting Facts</h2>
+  
+  <div class="gallery">
+    
+    
+    <div class="gallery-item">
+      <div class="gallery-icon" style="text-align: center;">
+ 
+</div>
+      <h3 data-en="About Nondweni" data-zu="Mayelana NeNondweni">About Nondweni</h3>
+       <ul>
+      <li data-en="Population around 4,500 in 1979, growing steadily" data-zu="Inani labantu cishe 4,500 ngo-1979, liyaqhubeka nokukhula">Population around 4,500 in 1979, growing steadily</li>
+      <li data-en="Plots allocated at 21 x 35m, nominal rent" data-zu="Amapulazi anikezwe ngo-21 x 35m, irenti encane">Plots allocated at 21 x 35m, nominal rent</li>
+      <li data-en="Schools, clinic, and shops gradually added" data-zu="Izikole, ikhlinikhi, nezitolo zengezwe kancane kancane">Schools, clinic, and shops gradually added</li>
+      <li data-en="Under Chief Hlatshwayo" data-zu="Ngaphansi kukaNdunankulu Hlatshwayo">Under Chief Hlatshwayo</li>
+      <li data-en="Nondweni is divided into sections A–G, Section 5 and Mahlungulu" data-zu="INindweni ihlukaniswe ngezigaba A–G, yise-5 kanye nase Mahlungulu">Nondweni is divided into sections A–G, section 5 and Mahlungulu</li>
+    </ul>
+    </div>
+    
+    <div class="gallery-item">
+      <div class="gallery-icon">
+   <div class="gallery-icon" style="text-align: center;">
+    <img src="non2.jpeg" 
+         alt="Nondweni Agriculture Icon" 
+         style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; display: inline-block;">
+</div>
+</div>
+     
+ <p data-en="Nondweni has a rich history, including the establishment of Tin Town and local cultural practices." 
+     data-zu="INondweni inembali ocebile kuhlanganise nokusungulwa kweTin Town kanye nemikhuba yamasiko endawo.">
+    Nondweni has a rich history, including the establishment of Tin Town and local cultural practices.
+  </p>
+  <!-- Establishment of the settlement -->
+  <h3 data-en="Establishment of the Settlement" data-zu="Ukusungulwa Kwesikhungo">Establishment of the Settlement</h3>
+  <ul>
+    <li data-en="Land Consolidation: Following the 1913 and 1936 Land Acts, the apartheid government consolidated land to create larger, ethnically segregated territories. Nondweni area, near Nqutu, was acquired by the South African Native Trust in 1964."
+        data-zu="Ukuhlanganiswa Komhlaba: Ngemva kwemithetho yomhlaba ka-1913 no-1936, uhulumeni wobandlululo wahlanganisa izindawo zomhlaba ukudala izindawo ezinkulu ezihlukaniswe ngokobuhlanga. Indawo yaseNondweni, eduze kwendawo yaseNqutu, yathathwa yiSouth African Native Trust ngo-1964.">
+      Land Consolidation: Following the 1913 and 1936 Land Acts, the apartheid government consolidated land to create larger, ethnically segregated territories. Nondweni area, near Nqutu, was acquired by the South African Native Trust in 1964.
+    </li>
+    <li data-en="Removal of White Farmers: White farmers were bought out and their village destroyed." 
+        data-zu="Ukususwa Kwabalimi Abamhlophe: Abalimi abamhlophe bathengiswa nguhulumeni kwathi umuzi wabo wabhujiswa.">
+      Removal of White Farmers: White farmers were bought out and their village destroyed.
+    </li>
+    <li data-en="Arrival of Displaced People: Black farm laborers and their families began moving to the area after 1972. In 1976, the government formalized the resettlement as 'Tin Town'." 
+        data-zu="Ukufika Kwabantu Abadutshulwe: Abaqashi bemapulazi abamnyama nemindeni yabo baqala ukunyakaza kule ndawo ngemuva kuka-1972. Ngo-1976, uhulumeni waba semthethweni ngokusungula indawo yokuhlala ethi 'Tin Town'.">
+      Arrival of Displaced People: Black farm laborers and their families began moving to the area after 1972. In 1976, the government formalized the resettlement as 'Tin Town'.
+    </li>
+  </ul>
+
+  <!-- Lives of residents -->
+  <h3 data-en="Lives of Residents" data-zu="Izimpilo Zomphakathi">Lives of Residents</h3>
+  <ul>
+    <li data-en="Deplorable Conditions: Families lived in small prefabricated tin huts, overcrowded and poorly resourced." 
+        data-zu="Izimo Ezingezinhle: Imindeni yahlala ezakhiweni ezincane zophahla lwethini, kugcwele kakhulu futhi kunezinsiza ezincane.">
+      Deplorable Conditions: Families lived in small prefabricated tin huts, overcrowded and poorly resourced.
+    </li>
+    <li data-en="Impact of Dispossession: Many families lost livestock and livelihoods; Heslerton community resisted moving fearing loss of cattle." 
+        data-zu="Umthelela Wokususwa: Imindeni eminingi yalahlekelwa izinkomo nezindlela zokuphila; umphakathi waseHeslerton wawumelana nokunyakaza ngenxa yokwesaba ukulahlekelwa izinkomo.">
+      Impact of Dispossession: Many families lost livestock and livelihoods; Heslerton community resisted moving fearing loss of cattle.
+    </li>
+    <li data-en="Integration with KwaZulu: Nondweni was eventually transferred under KwaZulu homeland government administration." 
+        data-zu="Ukuhlanganiswa NeKwaZulu: INondweni yagcinwa ngaphansi kokuphathwa kukahulumeni weKwaZulu.">
+      Integration with KwaZulu: Nondweni was eventually transferred under KwaZulu homeland government administration.
+    </li>
+  </ul>
+
+  <!-- Forced removals pattern -->
+  <h3 data-en="Pattern of Forced Removals" data-zu="Uhlelo Lokususwa Ngokuphoqelela">Pattern of Forced Removals</h3>
+  <p data-en="Nondweni's creation was part of a systematic forced resettlement program, with other similar settlements including Mondlo, Compensation, Qedeni, Limehill, and Hlobani." 
+     data-zu="Ukusungulwa kweNondweni kwakuyingxenye yohlelo oluhlelwe ngokucophelela lokususwa kwabantu ngokuphoqelela, nezinye izindawo ezifana neMondlo, Compensation, Qedeni, Limehill, noHlobani.">
+    Nondweni's creation was part of a systematic forced resettlement program, with other similar settlements including Mondlo, Compensation, Qedeni, Limehill, and Hlobani.
+  </p>
+    </div>
+    
+    <div class="gallery-item">
+      <div class="gallery-icon" style="text-align: center;">
+    <!-- Agriculture Slideshow -->
+<div class="slideshow">
+  <img src="gard.jpeg" alt="Nondweni Agriculture 1" class="active">
+  <img src="cows.jpeg" alt="Nondweni Agriculture 2">
+  
+  <img src="goa.jpeg" alt="Nondweni Agriculture 4">
+</div>
+
+<style>
+  .slideshow {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    border-radius: 15px;
+  }
+
+  .slideshow img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+    display: block;
+  }
+
+  .slideshow img.active {
+    opacity: 1;
+    position: relative;
+  }
+</style>
+
+<script>
+  // Simple slideshow script
+  const slides = document.querySelectorAll('.slideshow img');
+  let index = 0;
+
+  setInterval(() => {
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+  }, 4000); // Change every 4 seconds
+</script>
+</div>
+      
+
+  <p data-en="Agriculture, crafts, and community projects are major parts of Nondweni's local economy." 
+     data-zu="Ezolimo, imisebenzi yezandla, namaphrojekthi omphakathi kuyizinto ezinkulu zomnotho waseNondweni.">
+    Agriculture, crafts, and community projects are major parts of Nondweni's local economy.
+  </p>
+
+  <h3 data-en="Economy and Community Life" data-zu="Umnotho Nokuphila Komphakathi">Economy and Community Life</h3>
+  <ul>
+    <li data-en="Mixed livelihood strategies: Residents combine land-based activities with social grants and off-farm income for a diversified economic portfolio."
+        data-zu="Amasu ahlukene wokuphila: Abahlali bahlanganisa imisebenzi emhlabeni namagranti omphakathi kanye neminye imali ngaphandle kwezolimo ukuze bathole umnotho ohlukahlukene.">
+      Mixed livelihood strategies: Residents combine land-based activities with social grants and off-farm income for a diversified economic portfolio.
+    </li>
+    <li data-en="Migration for work: Due to limited local employment, many rely on migrant work in larger towns. Previously, recruitment was registered in Nqutu."
+        data-zu="Ukufuduka emsebenzini: Ngenxa yokushoda kwemisebenzi yasendaweni, abaningi bathembele emisebenzini yokufudukela emadolobheni amakhulu. Ngaphambili, ukufakwa kwabantu emsebenzini kwaqoshwa eNqutu.">
+      Migration for work: Due to limited local employment, many rely on migrant work in larger towns. Previously, recruitment was registered in Nqutu.
+    </li>
+    <li data-en="Informal sector: Small-scale trade and services like hairdressing or dressmaking provide crucial income."
+        data-zu="Umkhakha ongakahleleki: Ukuthengisa okuncane nezinsiza ezifana nokuhlobisa izinwele noma ukwakha izingubo kunikeza imali ebalulekile.">
+      Informal sector: Small-scale trade and services like hairdressing or dressmaking provide crucial income.
+    </li>
+  </ul>
+
+  <h3 data-en="Agriculture and Livestock" data-zu="Ezolimo Nezilwane">Agriculture and Livestock</h3>
+  <ul>
+    <li data-en="Cultivation: Home gardens and fields are essential for food security and income. Manure from livestock is often used as fertilizer."
+        data-zu="Ukulima: Amagceke emakhaya nezimboni kubalulekile ekuphepheni kokudla nakwimali engenayo. Udaka lwezilwane luhlale lusetshenziswa njengokufafaza.">
+      Cultivation: Home gardens and fields are essential for food security and income. Manure from livestock is often used as fertilizer.
+    </li>
+    <li data-en="Livestock: Ownership of cattle, goats, and chickens provides multiple benefits." 
+        data-zu="Izilwane: Ukuba nezinkomo, izimbuzi, nezinkukhu kunikeza izinzuzo eziningi.">
+      Livestock: Ownership of cattle, goats, and chickens provides multiple benefits.
+      <ul>
+        <li data-en="Cattle: Used for trade, bride-wealth, ploughing, milk, meat, and rituals."
+            data-zu="Izinkomo: Zisetshenziselwa ukuthengiselana, imali yomshado, ukusila amasimu, ubisi, inyama, nemikhosi.">
+          Cattle: Used for trade, bride-wealth, ploughing, milk, meat, and rituals.
+        </li>
+        <li data-en="Goats and chickens: Kept for slaughter, trade, and household consumption."
+            data-zu="Izimbuzi nezinkukhu: Zigcinwa ukuze zihlanzwe, zithengiswe, futhi zidliwe ekhaya.">
+          Goats and chickens: Kept for slaughter, trade, and household consumption.
+        </li>
+        <li data-en="Cultural significance: Livestock play a role in ancestral rituals."
+            data-zu="Ukuhlonishwa kwamasiko: Izilwane zibalulekile emikhosini yokuhlonipha okhokho.">
+          Cultural significance: Livestock play a role in ancestral rituals.
+        </li>
+      </ul>
+    </li>
+    <li data-en="Forestry: Residents plant timber plantations on old fields for supplementary income."
+        data-zu="Izihlahla: Abahlali batshala izihlahla zamaplanti ezindaweni ezindala ukuze bathole imali eyengeziwe.">
+      Forestry: Residents plant timber plantations on old fields for supplementary income.
+    </li>
+    <li data-en="Wild resources: Households gather firewood, construction poles, and medicinal plants."
+        data-zu="Izinsiza zasendle: Imindeni iqoqela izinkuni zomlilo, izinsika zokwakha, nezitshalo zemithi.">
+      Wild resources: Households gather firewood, construction poles, and medicinal plants.
+    </li>
+  </ul>
+
+  <h3 data-en="Local Government Support" data-zu="Ukusekelwa Kukahulumeni Wendawo">Local Government Support</h3>
+  <p data-en="The Nquthu municipality, within Umzinyathi District, supports agriculture through provincial initiatives addressing farming tools, stock theft, and infrastructure." 
+     data-zu="Umasipala waseNquthu, ongaphansi kweSigaba se-Umzinyathi, usekela ezolimo ngohlelo lukahulumeni oluqondene namathuluzi okuphila, ukweba izilwane, nezinsiza zomphakathi.">
+    The Nquthu municipality, within Umzinyathi District, supports agriculture through provincial initiatives addressing farming tools, stock theft, and infrastructure.
+  </p>
+</section>
+
+<!-- Lifestyle Section -->
+<section id="lifestyle">
+  <h2 data-en="Rural Lifestyle" data-zu="Indlela Yokuphila Yasemakhaya">Rural Lifestyle</h2>
+  
+  <div class="card">
+    <h3 data-en="Daily Life" data-zu="Ukuphila Kwansuku Zonke">Daily Life</h3>
+    <!-- Community intro -->
+  <p data-en="Life in Nondweni is vibrant and deeply community-oriented. People gather for sports, local markets, traditional festivals, and different social events that strengthen unity and cultural pride." 
+     data-zu="Impilo eNondweni inothile futhi ibumbene. Abantu bayahlangana ezemidlalweni, ezimakethe zomphakathi, emikhosini yendabuko nasezinhlelweni zokuxhumana ezihlukahlukene ezikhuthaza ubunye kanye nokuqhenya ngamasiko abo.">
+     Life in Nondweni is vibrant and deeply community-oriented. People gather for sports, local markets, traditional festivals, and different social events that strengthen unity and cultural pride.
+  </p>
+
+    <!-- Animated community slideshow -->
+<div class="slideshow" id="community-slideshow" style="position: relative; width: 100%; height: auto; overflow: hidden; border-radius: 15px;">
+  <img src="dr.jpeg" alt="Nondweni Community" class="active" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: relative; opacity: 1; transition: opacity 1.2s ease-in-out;">
+  <img src="mpe.jpeg" alt="Local Market" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+  <img src="phak.jpeg" alt="Festival" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+
+  <script>
+    (function() {
+      const slideshow = document.getElementById("community-slideshow");
+      const slides = slideshow.querySelectorAll("img");
+      let index = 0;
+      setInterval(() => {
+        slides[index].style.opacity = "0";
+        index = (index + 1) % slides.length;
+        slides[index].style.opacity = "1";
+      }, 4000);
+    })();
+  </script>
+</div>
+
+
+  <!-- Football info -->
+  <p data-en="Nondweni is especially known for its passion for football. The area has several football grounds, including the well-recognized Nondweni Stadium. Throughout the year, many tournaments are hosted, but the biggest excitement comes during school holidays and especially in December. These tournaments not only bring the community together but also attract football clubs from surrounding regions. It is a tradition that shows the unity, energy, and love for sport within Nondweni." 
+     data-zu="INondweni yaziwa kakhulu ngokuthanda kwayo ibhola. Le ndawo inezinkundla eziningi zebhola kuhlanganisa iNondweni Stadium, eyaziwayo. Unyaka wonke kuhlale kunemidlalo ebanjwayo, kodwa iningi lomdlandla libonakala ngezinsuku zamaholide kanye kakhulu ngoDisemba. Le miqhudelwano ayigcini ngokuletha umphakathi ndawonye kodwa futhi iletha amaqembu ebhola avela kwezinye izifunda ezizungezile. Lokhu sekuyisiko elikhombisa ubunye, amandla, kanye nothando lwezemidlalo emphakathini wakwaNondweni.">
+     Nondweni is especially known for its passion for football. The area has several football grounds, including the well-recognized Nondweni Stadium.
+Throughout the year, many tournaments are hosted, but the biggest excitement comes during school holidays and especially in December.
+These tournaments not only bring the community together but also attract football clubs from surrounding regions. It is a tradition that shows the unity, energy, and love for sport within Nondweni.
+  </p>
+
+  <!-- Football clubs animation -->
+<div class="clubs-slideshow" id="clubs-slideshow" style="position: relative; width: 100%; text-align: center; font-size: 1.3em; font-weight: bold; overflow: hidden;">
+  <span data-en="Ocean Blues FC" data-zu="Ocean Blues FC" class="active" style="display: block; opacity: 1; transition: opacity 1s ease-in-out;">Ocean Blues FC</span>
+  <span data-en="Tigers FC" data-zu="Tigers FC" style="display: none; opacity: 0; transition: opacity 1s ease-in-out;">Tigers FC</span>
+  <span data-en="NJ Pirates FC" data-zu="NJ Pirates FC" style="display: none; opacity: 0; transition: opacity 1s ease-in-out;">NJ Pirates FC</span>
+  <span data-en="One Finger Maseru FC" data-zu="One Finger Maseru FC" style="display: none; opacity: 0; transition: opacity 1s ease-in-out;">One Finger Maseru FC</span>
+  <span data-en="Manchester" data-zu="Manchester" style="display: none; opacity: 0; transition: opacity 1s ease-in-out;">Manchester</span>
+
+  <script>
+    (function() {
+      const container = document.getElementById("clubs-slideshow");
+      const clubs = container.querySelectorAll("span");
+      let index = 0;
+
+      setInterval(() => {
+        clubs[index].style.opacity = "0";
+        clubs[index].style.display = "none";
+        index = (index + 1) % clubs.length;
+        clubs[index].style.display = "block";
+        setTimeout(() => clubs[index].style.opacity = "1", 50);
+      }, 3000);
+    })();
+  </script>
+</div>
+
+
+
+  
+<!-- Volleyball slideshow -->
+<div class="slideshow small" id="volley-slideshow" style="position: relative; width: 100%; height: auto; overflow: hidden; border-radius: 15px;">
+  <img src="net.jpeg" alt="Volleyball Team" class="active" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: relative; opacity: 1; transition: opacity 1.2s ease-in-out;">
+  <img src="net2.jpeg" alt="Volleyball Action" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+
+  <script>
+    (function() {
+      const slideshow = document.getElementById("volley-slideshow");
+      const slides = slideshow.querySelectorAll("img");
+      let index = 0;
+      setInterval(() => {
+        slides[index].style.opacity = "0";
+        index = (index + 1) % slides.length;
+        slides[index].style.opacity = "1";
+      }, 4000);
+    })();
+  </script>
+</div>
+
+  <p data-en="Besides football, Nondweni also has a strong tradition in volleyball. The local volleyball team proudly represents the community and has proven its strength by competing across many districts in KwaZulu-Natal." 
+     data-zu="Ngaphezu kwebhola, iNondweni iphinde ibe nesiko eliqinile le-volleyball. Ithimba lethu le-volleyball limele umphakathi ngokuzigqaja futhi selibonise amandla alo ngokuncintisana kuzo izifunda eziningi zaseKwaZulu-Natal.">
+     Besides football, Nondweni also has a strong tradition in volleyball. The local volleyball team proudly represents the community and has proven its strength by competing across many districts in KwaZulu-Natal.
+  </p>
+
+  <!-- Netball -->
+  <p data-en="Netball is another popular sport in Nondweni, with several local teams participating in community leagues and tournaments. These teams play an important role in encouraging young women to take part in sports and teamwork." 
+     data-zu="INetball nayo idume kakhulu eNondweni, futhi kunezinkundla eziningi lapho amaqembu asekhaya encintisana khona emiqhudelwaneni yomphakathi. Lawa maqembu adlala indima ebalulekile ekukhuthazeni amantombazane ukuba abambe iqhaza kwezemidlalo kanye nasemsebenzini wokubambisana.">
+     Netball is another popular sport in Nondweni, with several local teams participating in community leagues and tournaments. These teams play an important role in encouraging young women to take part in sports and teamwork.
+  </p>
+
+  <!-- Youth slideshow -->
+<div class="slideshow small" id="youth-slideshow" style="position: relative; width: 100%; height: auto; overflow: hidden; border-radius: 15px;">
+  <img src="you.jpeg" alt="Youth in Sports" class="active" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: relative; opacity: 1; transition: opacity 1.2s ease-in-out;">
+  <img src="chess.jpeg" alt="Youth Playing" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+  <img src="libnet.jpeg" alt="Team Spirit" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+
+  <script>
+    (function() {
+      const slideshow = document.getElementById("youth-slideshow");
+      const slides = slideshow.querySelectorAll("img");
+      let index = 0;
+      setInterval(() => {
+        slides[index].style.opacity = "0";
+        index = (index + 1) % slides.length;
+        slides[index].style.opacity = "1";
+      }, 4000);
+    })();
+  </script>
+</div>
+
+  <p data-en="The availability of good playing facilities is one of the biggest strengths of Nondweni. These facilities give young people a safe and constructive environment, helping them to focus on positive goals and keeping them away from destructive habits. Sports continue to shape the future of the youth in Nondweni." 
+     data-zu="Ukuba nezinkundla ezinhle nezanele zokudlala kungenye yamandla amakhulu aseNondweni. Lezi zinkundla zinikeza intsha indawo ephephile nenenzuzo, ezibasiza ukuthi bagxile ezinhlelweni ezinhle futhi bahlale bekude nemikhuba eyonakalisayo. Ezokudlala ziqhubeka nokubumba ikusasa lentsha yaseNondweni.">
+    The availability of good playing facilities is one of the biggest strengths of Nondweni. These facilities give young people a safe and constructive environment, helping them to focus on positive goals and keeping them away from destructive habits. Sports continue to shape the future of the youth in Nondweni.
+  </p>
+
+  <!-- Enjoyment slideshow -->
+<div class="slideshow small" id="enjoy-slideshow" style="position: relative; width: 100%; height: auto; overflow: hidden; border-radius: 15px;">
+  <img src="gla.jpeg" alt="Enjoyment Places" class="active" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: relative; opacity: 1; transition: opacity 1.2s ease-in-out;">
+  <img src="konk.jpeg" alt="Fast Foods" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+  <img src="konk1.jpeg" alt="Social Spot" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+
+  <script>
+    (function() {
+      const slideshow = document.getElementById("enjoy-slideshow");
+      const slides = slideshow.querySelectorAll("img");
+      let index = 0;
+      setInterval(() => {
+        slides[index].style.opacity = "0";
+        index = (index + 1) % slides.length;
+        slides[index].style.opacity = "1";
+      }, 4000);
+    })();
+  </script>
+</div>
+  <p data-en="Beyond sports, Nondweni offers a number of places for enjoyment and relaxation. Residents and visitors can enjoy tasty fast foods, refresh with cool drinks, and spend quality time socializing. These spots provide the community with spaces to unwind and celebrate life." 
+     data-zu="Ngaphezu kwezemidlalo, iNondweni inezindawo eziningi zokuzijabulisa nokuphumula. Abahlali nezivakashi bangajabulela ukudla okusheshayo okunambithekayo, baphuze iziphuzo ezipholile, futhi bachithe isikhathi esihle sokuxhumana. Lezi zindawo zinikeza umphakathi izikhala zokuphumula nokugubha impilo.">
+     Beyond sports, Nondweni offers a number of places for enjoyment and relaxation. Residents and visitors can enjoy tasty fast foods, refresh with cool drinks, and spend quality time socializing. These spots provide the community with spaces to unwind and celebrate life.
+  </p>
+  </div>
+  
+  <div class="card">
+    <h3 data-en="Traditional Practices" data-zu="Izinkambiso Zendabuko">Traditional Practices</h3>
+    <p data-en="The community maintains strong Zulu cultural traditions including traditional ceremonies, storytelling, and seasonal celebrations. Respect for elders and communal decision-making remain central to daily life." 
+       data-zu="Umphakathi ugcina amasiko aqinile amaZulu afaka phakathi imicimbi yendabuko, ukuxoxa izindaba, kanye nemicimbi yezinkathi zonyaka. Ukuhlonipha abadala kanye nokuthatha izinqumo ndawonye kuseyinto esemqoka ekuphileni kwansuku zonke.">
+      The community maintains strong Zulu cultural traditions including traditional ceremonies, storytelling, and seasonal celebrations. Respect for elders and communal decision-making remain central to daily life.
+    </p>
+  </div>
+</section>
+
+<!-- Local Services Section -->
+<section id="services">
+  <h2 data-en="Local Services" data-zu="Izinsizakalo Zendawo">Local Services</h2>
+  
+  <div class="gallery">
+    <div class="gallery-item">
+     <div class="slideshow small" id="clinic-slideshow" style="position: relative; width: 100%; height: auto; overflow: hidden; border-radius: 15px;">
+  <img src="clin.jpeg" alt="Nondweni Clinic" class="active" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: relative; opacity: 1; transition: opacity 1.2s ease-in-out;">
+  <img src="clin2.jpeg" alt="Nondweni Clinic" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+  <img src="clin1.jpeg" alt="Nondweni Clinic" style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+
+  <script>
+    (function() {
+      const slideshow = document.getElementById("clinic-slideshow");
+      const slides = slideshow.querySelectorAll("img");
+      let index = 0;
+      setInterval(() => {
+        slides[index].style.opacity = "0";
+        index = (index + 1) % slides.length;
+        slides[index].style.opacity = "1";
+      }, 4000);
+    })();
+  </script>
+</div>
+      <h3 data-en="Healthcare" data-zu="Ezempilo">Healthcare</h3>
+      <p data-en="Nondweni Clinic is located on D1318 Rd, Nqutu. It provides healthcare services to the community and surrounding areas.Address: D1318 Rd, Nqutu, 3135, KwaZulu-Natal" data-zu="Ikhlinikhi yaseNondweni itholakala ku-D1318 Rd, eNquthu. Inikeza usizo lwezempilo emphakathini nasemazingeni azungezile.Ikheli: D1318 Rd, eNquthu, 3135, KwaZulu-Natal">Nondweni Clinic is located on D1318 Rd, Nqutu. It provides healthcare services to the community and surrounding areas.Address: D1318 Rd, Nqutu, 3135, KwaZulu-Natal</p>
+    </div>
+    
+    <div class="gallery-item">
+      <div class="gallery-icon" style="text-align: center;">
+    <!-- Nondweni Library slideshow -->
+<div class="slideshow small" id="library-slideshow" style="position: relative; width: 100%; height: auto; overflow: hidden; border-radius: 15px;">
+  <img src="libr.jpeg" alt="Nondweni Library" class="active" 
+       style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: relative; opacity: 1; transition: opacity 1.2s ease-in-out;">
+  <img src="libr1.jpeg" alt="Nondweni Library" 
+       style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+  <img src="libr2.jpeg" alt="Nondweni Library" 
+       style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.2s ease-in-out;">
+
+  <script>
+    (function() {
+      const slideshow = document.getElementById("library-slideshow");
+      const slides = slideshow.querySelectorAll("img");
+      let index = 0;
+      setInterval(() => {
+        slides[index].style.opacity = "0";
+        index = (index + 1) % slides.length;
+        slides[index].style.opacity = "1";
+      }, 4000);
+    })();
+  </script>
+</div>
+</div>
+      <h3 data-en="Library" data-zu="Umtapo WoLwazi">Library</h3>
+      <p data-en="Nondweni Library is a resourceful place for students and community members, offering books, internet access, and learning programs.Address: Private Bag x5514, Nqutu, South Africa | Phone: 031 109 5621 | Email: nondwenilibrary@gmail.com | Website: nondwenilibrary.blogspot.com" data-zu="Umtapo wezincwadi waseNondweni uyindawo enezinsiza eziningi zabafundi kanye nomphakathi, unikeza izincwadi, ukufinyelela kwi-inthanethi kanye nezinhlelo zokufunda.Ikheli: Private Bag x5514, eNquthu, eNingizimu Afrika | Ucingo: 031 109 5621 | I-imeyili: nondwenilibrary@gmail.com | Iwebhusayithi: nondwenilibrary.blogspot.com">Nondweni Library is a resourceful place for students and community members, offering books, internet access, and learning programs.Address: Private Bag x5514, Nqutu, South Africa | Phone: 031 109 5621 | Email: nondwenilibrary@gmail.com | Website: nondwenilibrary.blogspot.com</p>
+    </div>
+    
+    <div class="gallery-item">
+     <div class="gallery-icon" style="text-align: center;">
+    <img src="pol.jpeg" 
+         alt="Nondweni Agriculture Icon" 
+         style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; display: inline-block;">
+</div>
+      <h3 data-en="Police" data-zu="Amaphoyisa">Police</h3>
+      <p data-en="Nondweni Police Station provides safety and security for the community. They are always available for assistance and emergencies.Phone: 034-2718986 | Fax: 034-2718985 | Email: NONDWENI-SAPS@saps.gov.za | Address: R45, Nondweni, Nqutu, 3137 | Postal: PO Box 5529, Nondweni, Nqutu, 3137 | Coordinates: LAT -28.19908, LONG 30.80476" data-zu="Isiteshi Samaphoyisa saseNondweni sinikeza ukuphepha nokuvikeleka emphakathini. Njalo silungele ukusiza uma kunezimo eziphuthumayo.Ucingo: 034-2718986 | Ifeksi: 034-2718985 | I-imeyili: NONDWENI-SAPS@saps.gov.za | Ikheli: R45, Nondweni, Nqutu, 3137 | Ibhokisi leposi: PO Box 5529, Nondweni, Nqutu, 3137 | Izixhumanisi: LAT -28.19908, LONG 30.80476">Nondweni Police Station provides safety and security for the community. They are always available for assistance and emergencies.Phone: 034-2718986 | Fax: 034-2718985 | Email: NONDWENI-SAPS@saps.gov.za | Address: R45, Nondweni, Nqutu, 3137 | Postal: PO Box 5529, Nondweni, Nqutu, 3137 | Coordinates: LAT -28.19908, LONG 30.80476</p>
+    </div>
+    
+    <div class="gallery-item">
+      <div class="gallery-icon" style="text-align: center;">
+    <img src="masp.jpeg" 
+         alt="Nondweni Agriculture Icon" 
+         style="width: 100%; height: auto; border-radius: 15px; object-fit: cover; display: inline-block;">
+</div>
+      <h3 data-en="Municipality" data-zu="Umaspala">Municipality</h3>
+      <p data-en="Get In Touch
+83 Mdlalose Street, Nquthu
+(034) 271 6100
+Info@Nquthu.gov.za
+Business Hours: Monday – Friday 7:30 AM – 16:00 PM, Saturday & Sunday - Closed, Public Holidays - Closed
+Emergency Contacts:
+SAPS : 10111
+Medical Services : 10177
+Fire Department : (034) 212 2222
+National Anti-Corruption Hotline: 0800 701 701
+KZN Wildlife : (033) 845 1999
+GBV Hotline : 0800 428 428" data-zu="Xhumana Nathi
+83 Mdlalose Street, eNquthu
+(034) 271 6100
+Info@Nquthu.gov.za
+Izikhathi Zebhizinisi: uMsombuluko – uLwesihlanu 7:30 AM – 16:00 PM, uMgqibelo & uSonto - Kuvaliwe, Ezinsukwini Zomphakathi - Kuvaliwe
+Oxhumana Ngezimo Eziphuthumayo:
+SAPS : 10111
+Izinsiza Zokwelapha : 10177
+Umlilo: (034) 212 2222
+Ukwahlulelwa Kwezehlakalo Zenkohlakalo Kazwelonke: 0800 701 701
+IZilwane zaseKZN : (033) 845 1999
+GBV Hotline : 0800 428 428">Get In Touch
+83 Mdlalose Street, Nquthu
+(034) 271 6100
+Info@Nquthu.gov.za
+Business Hours: Monday – Friday 7:30 AM – 16:00 PM, Saturday & Sunday - Closed, Public Holidays - Closed
+Emergency Contacts:
+SAPS : 10111
+Medical Services : 10177
+Fire Department : (034) 212 2222
+National Anti-Corruption Hotline: 0800 701 701
+KZN Wildlife : (033) 845 1999
+GBV Hotline : 0800 428 428</p>
+    </div>
+
+<div class="gallery-item">
+      <div class="gallery-icon" style="text-align: center;">
+    
+</div>
+      <h3 data-en="Community Businesses & Services" data-zu="Amabhizinisi Nezinsiza Zomphakathi">Community Businesses & Services</h3>
+      <p data-en="Nondweni residents proudly run several service places that support the community. These include productive hardware stores, a training centre that offers skills and car solutions, milling services for maize into flour (impuphu), entertainment centres, and various supermarkets. These businesses play a vital role in the local economy and create opportunities for employment." data-zu="Abahlali baseNondweni baphatha amabhizinisi amaningi anikeza izinsiza emphakathini. Lokhu kuhlanganisa izitolo zamathuluzi ezisebenzayo, izikhungo zokuqeqesha ezinikeza amakhono nezixazululo zezimoto, izikhungo zokugaya ummbila ziwuguqule ube impuphu, izikhungo zokuzijabulisa kanye nezitolo ezinkulu ezahlukene. La mabhizinisi adlala indima enkulu emnothweni wendawo futhi adala amathuba omsebenzi.">Nondweni residents proudly run several service places that support the community. These include productive hardware stores, a training centre that offers skills and car solutions, milling services for maize into flour (impuphu), entertainment centres, and various supermarkets. These businesses play a vital role in the local economy and create opportunities for employment.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Education Section -->
+<section id="education">
+  <h2 data-en="Education & Schools" data-zu="Imfundo Nezikole">Education & Schools</h2>
+  
+ <div class="card">
+  <!-- Primary / LP Schools -->
+  <div class="school-category">
+    <h3 data-en="Primary / LP Schools" data-zu="Izikole Zasekuqaleni / LP">Primary / LP Schools</h3>
+
+    <!-- Nondweni Primary -->
+    <div class="school" style="text-align: center; margin-bottom: 15px;">
+      <img src="lp.jpeg" 
+           alt="Nondweni Primary Logo" 
+           class="school-logo"
+           style="width: 100%; height: 100%; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto 8px;">
+      <p data-en="Nondweni Primary School
+Address: 5 Five Section, Nondweni, Nqutu, 3135
+Phone: (+27)824044510
+Email: nondweniprimary@gmail.com
+2023 Principal: Mtshali"
+         data-zu="Isikole saseNondweni
+Ikheli: 5 Five Section, Nondweni, Nqutu, 3135
+Ucingo: (+27)824044510
+I-imeyili: nondweniprimary@gmail.com
+Umqondisi 2023: Mtshali">
+      Nondweni Primary School<br>
+      Address: 5 Five Section, Nondweni, Nqutu, 3135<br>
+      Phone: (+27)824044510<br>
+      Email: nondweniprimary@gmail.com<br>
+      2023 Principal: Mtshali
+      </p>
+    </div>
+
+    <!-- Ithaka Primary -->
+    <div class="school" style="text-align: center; margin-bottom: 15px;">
+      <img src="thaka.jpeg" 
+           alt="Ithaka Primary Logo" 
+           class="school-logo"
+           style="width: 100%; height: 100%; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto 8px;">
+      <p data-en="Ithaka Primary School
+Address: 99915 H Nondweni T, Nondweni A, Nqutu, 3137
+Phone: (+27)716567253
+Email: ithakaprimary@gmail.com
+2023 Principal: Mbatha"
+         data-zu="Isikole saseIthaka
+Ikheli: 99915 H Nondweni T, Nondweni A, Nqutu, 3137
+Ucingo: (+27)716567253
+I-imeyili: ithakaprimary@gmail.com
+Umqondisi 2023: Mbatha">
+      Ithaka Primary School<br>
+      Address: 99915 H Nondweni T, Nondweni A, Nqutu, 3137<br>
+      Phone: (+27)716567253<br>
+      Email: ithakaprimary@gmail.com<br>
+      2023 Principal: Mbatha
+      </p>
+    </div>
+
+    <!-- Ekukhanyeni Primary -->
+    <div class="school" style="text-align: center; margin-bottom: 15px;">
+      <img src="khan.jpeg" 
+           alt="Ekukhanyeni Primary Logo" 
+           class="school-logo"
+           style="width: 100%; height: 100%; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto 8px;">
+      <p data-en="Ekukhanyeni Primary School
+Address: 5 Five Section, Nondweni, Nquthu, 3135
+Phone: (+27)726006253
+Email: ekukhanyenilp@gmail.com
+2023 Principal: Mathenjwa"
+         data-zu="Isikole saseEkukhanyeni
+Ikheli: 5 Five Section, Nondweni, Nquthu, 3135
+Ucingo: (+27)726006253
+I-imeyili: ekukhanyenilp@gmail.com
+Umqondisi 2023: Mathenjwa">
+      Ekukhanyeni Primary School<br>
+      Address: 5 Five Section, Nondweni, Nquthu, 3135<br>
+      Phone: (+27)726006253<br>
+      Email: ekukhanyenilp@gmail.com<br>
+      2023 Principal: Mathenjwa
+      </p>
+    </div>
+
+    <!-- Siyacathula Primary -->
+    <div class="school" style="text-align: center; margin-bottom: 15px;">
+      <img src="cath.jpeg" 
+           alt="Siyacathula Primary Logo" 
+           class="school-logo"
+           style="width: 100%; height: 100%; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto 8px;">
+      <p data-en="Siyacathula Primary School
+Address: 15 Nondweni T, Nondweni, Nqutu, 3135
+Phone: (+27)835217000
+Email: siyacathula@jenny.co.za
+2023 Principal: Mthembu"
+         data-zu="Isikole saseSiyacathula
+Ikheli: 15 Nondweni T, Nondweni, Nqutu, 3135
+Ucingo: (+27)835217000
+I-imeyili: siyacathula@jenny.co.za
+Umqondisi 2023: Mthembu">
+      Siyacathula Primary School<br>
+      Address: 15 Nondweni T, Nondweni, Nqutu, 3135<br>
+      Phone: (+27)835217000<br>
+      Email: siyacathula@jenny.co.za<br>
+      2023 Principal: Mthembu
+      </p>
+    </div>
+
+    <!-- Mandlenyosi Primary -->
+    <div class="school" style="text-align: center; margin-bottom: 15px;">
+      <img src="man.jpeg" 
+           alt="Mandlenyosi Primary Logo" 
+           class="school-logo"
+           style="width: 100%; height: 100%; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto 8px;">
+      <p data-en="Mandlenyosi Primary School
+Address: Odudela Area, Nondweni, Nqutu, 3135
+Phone: (+27)793743870
+Email not updated
+2023 Principal: Mthethwa"
+         data-zu="Isikole saseMandlenyosi
+Ikheli: Odudela Area, Nondweni, Nqutu, 3135
+Ucingo: (+27)793743870
+I-imeyili alikashintshwa
+Umqondisi 2023: Mthethwa">
+      Mandlenyosi Primary School<br>
+      Address: Odudela Area, Nondweni, Nqutu, 3135<br>
+      Phone: (+27)793743870<br>
+      Email not updated<br>
+      2023 Principal: Mthethwa
+      </p>
+    </div>
+  </div>
+</div>
+  
+  <div class="card">
+  <!-- Secondary / High Schools -->
+  <div class="school-category">
+    <h3 data-en="Secondary / High Schools" data-zu="Izikole Eziphakeme / High">Secondary / High Schools</h3>
+
+    <!-- Langazela Secondary -->
+    <div class="school" style="text-align: center; margin-bottom: 15px;">
+      <img src="lang.jpeg"
+           alt="Langazela Secondary Logo"
+           class="school-logo"
+           style="width: 100%; height: 100%; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto 8px;">
+      <p data-en="Langazela Secondary School
+Address: 5 Five Section, Nondweni A, Nqutu, 3135
+Phone: (+27)834181393
+Email: langazela@jenny.co.za
+2023 Principal: Ndlovu"
+         data-zu="Isikole saseLangazela
+Ikheli: 5 Five Section, Nondweni A, Nqutu, 3135
+Ucingo: (+27)834181393
+I-imeyili: langazela@jenny.co.za
+Umqondisi 2023: Ndlovu">
+      Langazela Secondary School<br>
+      Address: 5 Five Section, Nondweni A, Nqutu, 3135<br>
+      Phone: (+27)834181393<br>
+      Email: langazela@jenny.co.za<br>
+      2023 Principal: Ndlovu
+      </p>
+    </div>
+
+    <!-- Ndlelanhle Secondary -->
+    <div class="school" style="text-align: center; margin-bottom: 15px;">
+      <img src="ndle.jpeg"
+           alt="Ndlelanhle Secondary Logo"
+           class="school-logo"
+           style="width: 100%; height: 100%; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto 8px;">
+      <p data-en="Ndlelanhle Secondary School
+Address: Sizamile Tribal Authority, Ithala Reserve Nondweni, Nqutu, 3135
+Phone: (+27)342718719
+Email: ndlelanhlesec@gmail.com
+2023 Principal: Ntuli"
+         data-zu="Isikole saseNdlelanhle
+Ikheli: Sizamile Tribal Authority, Ithala Reserve Nondweni, Nqutu, 3135
+Ucingo: (+27)342718719
+I-imeyili: ndlelanhlesec@gmail.com
+Umqondisi 2023: Ntuli">
+      Ndlelanhle Secondary School<br>
+      Address: Sizamile Tribal Authority, Ithala Reserve Nondweni, Nqutu, 3135<br>
+      Phone: (+27)342718719<br>
+      Email: ndlelanhlesec@gmail.com<br>
+      2023 Principal: Ntuli
+      </p>
+    </div>
+
+    <!-- Mhayise Secondary -->
+    <div class="school" style="text-align: center; margin-bottom: 15px;">
+      <img src="mha.jpeg"
+           alt="Mhayise Secondary Logo"
+           class="school-logo"
+           style="width: 100%; height: 100%; border-radius: 10px; object-fit: cover; display: block; margin: 0 auto 8px;">
+      <p data-en="Mhayise Secondary School
+Address not updated
+Phone: (+27)835454148
+Email not updated
+2023 Principal: Sibeko"
+         data-zu="Isikole saseMhayise
+Ikheli alikashintshwa
+Ucingo: (+27)835454148
+I-imeyili alikashintshwa
+Umqondisi 2023: Sibeko">
+      Mhayise Secondary School<br>
+      Address not updated<br>
+      Phone: (+27)835454148<br>
+      Email not updated<br>
+      2023 Principal: Sibeko
+      </p>
+    </div>
+  </div>
+</div>
+  
+  
+</section>
+
+<!-- Community & Economy Section -->
+<section id="economy">
+  <h2 data-en="Community & Economy" data-zu="Umphakathi Nezomnotho">Community & Economy</h2>
+  
+  <div class="card">
+    <h3 data-en="Economic Activities" data-zu="Imisebenzi Yezomnotho">Economic Activities</h3>
+    <p data-en="The local economy is primarily based on agriculture, livestock farming, and small-scale trading. Many residents engage in subsistence farming while others work in nearby towns or participate in government employment programs." 
+       data-zu="Umnotho wendawo usekwe ikakhulukazi ezolimeni, ukufuya izifuyo, kanye nokuhweba okuncane. Abaningi bahlali bazibandakanya ekulimeni kokudla kwabo kanti abanye basebenza emadolobheni aseduze noma babambe iqhaza ezinhlelweni zomsebenzi zikahulumeni.">
+      The local economy is primarily based on agriculture, livestock farming, and small-scale trading. Many residents engage in subsistence farming while others work in nearby towns or participate in government employment programs.
+    </p>
+  </div>
+  
+  <div class="card">
+    <h3 data-en="Community Organizations" data-zu="Izinhlangano Zomphakathi">Community Organizations</h3>
+    <p data-en="Strong community structures include traditional councils, women's groups, youth organizations, and cooperative societies that work together to address local challenges and opportunities." 
+       data-zu="Izakhiwo eziqinile zomphakathi zifaka phakathi amakomiti endabuko, amaqembu abesifazane, izinhlangano zentsha, kanye nezinhlangano zokubambisana ezisebenza ndawonye ukubhekana nezinselelo namathuba endawo.">
+      Strong community structures include traditional councils, women's groups, youth organizations, and cooperative societies that work together to address local challenges and opportunities.
+    </p>
+  </div>
+  
+  <div class="card">
+    <h3 data-en="Development Initiatives" data-zu="Izinyathelo Zentuthuko">Development Initiatives</h3>
+    <p data-en="Various development projects focus on infrastructure improvement, skills development, and economic empowerment, supported by government programs and NGO partnerships." 
+       data-zu="Amaphrojekthi ahlukahlukene entuthuko agxile ekuthuthukiseni ingqalasizinda, ukuthuthukiswa kwamakhono, kanye nokuqinisa umnotho, asekelwa izinhlelo zikahulumeni kanye nokubambisana ne-NGO.">
+      Various development projects focus on infrastructure improvement, skills development, and economic empowerment, supported by government programs and NGO partnerships.
+    </p>
+  </div>
+</section>
+
+<!-- History & Culture Section -->
+<section id="culture">
+  <h2 data-en="History & Culture" data-zu="Umlando Namasiko">History & Culture</h2>
+  
+  <div class="card">
+    <h3 data-en="Cultural Heritage" data-zu="Ilifa Lamasiko">Cultural Heritage</h3>
+    <p data-en="Nondweni is rich in Zulu cultural traditions, with oral histories passed down through generations. Traditional ceremonies, music, and dance remain integral parts of community life, celebrating important milestones and seasonal changes." 
+       data-zu="INondweni icebe ngamasiko amaZulu, imilando evela emlonyeni edluliselwa ezizukulwaneni. Imicimbi yendabuko, umculo, nomdanso kuseyingxenye ebalulekile yokuphila komphakathi, kugujwa izigaba ezibalulekile kanye nezinguquko zezinkathi zonyaka.">
+      Nondweni is rich in Zulu cultural traditions, with oral histories passed down through generations. Traditional ceremonies, music, and dance remain integral parts of community life, celebrating important milestones and seasonal changes.
+    </p>
+  </div>
+  
+  <div class="card">
+    <h3 data-en="Historical Timeline" data-zu="Umlando Ngokuhamba Kwesikhathi">Historical Timeline</h3>
+    <div style="margin-top: 1rem;">
+      <p><strong data-en="Pre-1976:" data-zu="Ngaphambi kuka-1976:">Pre-1976:</strong> <span data-en="Area inhabited by scattered Zulu communities with traditional governance structures" data-zu="Indawo eyayihlalwa yimiphakathi yamaZulu ehlakazekile enezakhiwo zendabuko zokubusa">Area inhabited by scattered Zulu communities with traditional governance structures</span></p>
+      
+      <p><strong data-en="1976:" data-zu="Ngo-1976:">1976:</strong> <span data-en="Establishment of formal settlement as part of apartheid resettlement policies" data-zu="Ukusungulwa kwendawo yokuhlala ehlelekile njengengxenye yezinqubomgomo zobandlululo zokuhlalisa abantu">Establishment of formal settlement as part of apartheid resettlement policies</span></p>
+      
+      <p><strong data-en="1980s-1990s:" data-zu="Ngo-1980s-1990s:">1980s-1990s:</strong> <span data-en="Community growth and development of local institutions and services" data-zu="Ukukhula komphakathi kanye nokuthuthukiswa kwezikhungo zendawo nezinsizakalo">Community growth and development of local institutions and services</span></p>
+      
+      <p><strong data-en="Post-1994:" data-zu="Ngemva kuka-1994:">Post-1994:</strong> <span data-en="Integration into democratic South Africa with improved access to services and development programs" data-zu="Ukuhlanganiswa eNingizimu Afrika yentando yeningi ngokuthuthukiswa kokufinyelela ezinsizakalweni kanye nezinhlelo zentuthuko">Integration into democratic South Africa with improved access to services and development programs</span></p>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3 data-en="Traditional Practices" data-zu="Izinkambiso Zendabuko">Traditional Practice</h3>
+<p data-en="The community maintains important cultural practices including traditional healing, ancestral ceremonies, and seasonal festivals. These practices strengthen social bonds and preserve cultural identity across generations." 
+       data-zu="Umphakathi ugcina izinkambiso ezibalulekile zamasiko ezifaka phakathi ukwelapha ngendabuko, imicimbi yabaphansi, kanye nemicimbi yezinkathi zonyaka. Lezi zinkambiso ziqinisa ukubambana kwezenhlalo kanye nokugcina ubunikazi bamasiko ezizukulwaneni.">
+      The community maintains important cultural practices including traditional healing, ancestral ceremonies, and seasonal festivals. These practices strengthen social bonds and preserve cultural identity across generations.
+    </p>
+  </div>
+</section>
+
+<!-- Transport Section -->
+<section id="transport">
+  <h2 data-en="Getting There" data-zu="Ukufika Khona">Getting There</h2>
+  
+  <div class="card">
+    <h3 data-en="Transportation Options" data-zu="Izinketho Zokuthutha">Transportation Options</h3>
+    <p data-en="Nondweni is accessible by road using our frequent public transport(Taxis & buses) also by your our vehicles. The nearest major town is Nqutu, which provides access to public transportation and essential services." 
+       data-zu="INondweni ingafinyeleka ngemigwaqo ngokusebdnzisa izithuthi zomphakathi(amatekisi nama bhasi) kanye ngokusebenzisa isithuthi sakho. Idolobha elikhulu eliseduze yiNqutu, elinikeza ukufinyelela ezokuthutha zomphakathi kanye nezinsizakalo ezibalulekile.">
+      Nondweni is accessible by road using our frequent public transport(Taxis & buses) also by your our vehicles. The nearest major town is Nqutu, which provides access to public transportation and essential services.
+    </p>
+    
+    <div style="margin-top: 2rem;">
+      <h4 data-en="Travel Tips:" data-zu="Amathiphu Okuhamba:">Travel Tips:</h4>
+      <ul style="margin-left: 2rem; margin-top: 1rem;">
+        <li data-en="Private vehicle recommended for flexibility" data-zu="Imoto yakho inconywa ukuze ube nokuguquguquka">Private vehicle recommended for flexibility</li>
+        <li data-en="Check road conditions during rainy season" data-zu="Hlola isimo semigwaqo ngesikhathi semvula">Check road conditions during rainy season</li>
+        <li data-en="Fuel up in Nqutu before heading to rural areas" data-zu="Gcwalisa uphethiloli eNqutu ngaphambi kokuya ezindaweni zasemakhaya">Fuel up in Nqutu before heading to rural areas</li>
+        <li data-en="Respect local customs and communities" data-zu="Hlonipha amasiko wendawo nemiphakathi">Respect local customs and communities</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p data-en="© 2025 Discover Nondweni - Exploring the heart of KwaZulu-Natal" data-zu="©️ 2 0 2 5 Thola iNondweni - Sihlola inhliziyo yeKwaZulu-Natal">© 2025 Discover Nondweni - Exploring the heart of KwaZulu-Natal</p>
+  <p data-en="All rights reserved | Powered by Coderise Collective" data-zu="All rights reserved | Powered by Coderise Collective">All rights reserved | Powered by Coderise Collective</p>
+</footer>
+
+<script>
+// Language Toggle Functionality
+let isZulu = false;
+const langToggle = document.getElementById('langToggle');
+
+langToggle.addEventListener('click', function() {
+  isZulu = !isZulu;
+  const elements = document.querySelectorAll('[data-en][data-zu]');
+  
+  elements.forEach(element => {
+    if (isZulu) {
+      element.textContent = element.getAttribute('data-zu');
+    } else {
+      element.textContent = element.getAttribute('data-en');
+    }
+  });
+  
+  langToggle.textContent = isZulu ? '🌍 English' : '🌍 Zulu';
+});
+
+// Dark Mode Toggle
+let isDark = false;
+const darkToggle = document.getElementById('darkToggle');
+
+darkToggle.addEventListener('click', function() {
+  isDark = !isDark;
+  document.body.classList.toggle('dark', isDark);
+  darkToggle.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+});
+
+// Distance Calculator
+const distanceForm = document.getElementById('distanceForm');
+const distanceResult = document.getElementById('distanceResult');
+
+const distances = {
+  'durban': 280,
+  'pietermaritzburg': 180,
+  'johannesburg': 420,
+  'cape-town': 850,
+  'ladysmith': 95
+};
+
+distanceForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const fromCity = document.getElementById('fromCity').value;
+  const distance = distances[fromCity];
+  const travelTime = Math.round(distance / 80 * 60); // Assuming 80km/h average speed
+  
+  const cityNames = {
+    'durban': 'Durban',
+    'pietermaritzburg': 'Pietermaritzburg',
+    'johannesburg': 'Johannesburg',
+    'cape-town': 'Cape Town',
+    'ladysmith': 'Ladysmith'
+  };
+  
+  distanceResult.innerHTML = `
+    <strong>${isZulu ? 'Imiphumela:' : 'Results:'}</strong><br>
+    ${isZulu ? 'Ibanga:' : 'Distance:'} ${distance} km<br>
+    ${isZulu ? 'Isikhathi sokuhamba:' : 'Travel time:'} ${Math.floor(travelTime/60)}h ${travelTime%60}min<br>
+    ${isZulu ? 'Kusuka:' : 'From:'} ${cityNames[fromCity]} ${isZulu ? 'kuya' : 'to'} Nondweni
+  `;
+  distanceResult.style.display = 'block';
+});
+
+// Smooth Scrolling for Navigation
+document.querySelectorAll('nav a').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    target.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  });
+});
+
+// Weather Data Simulation
+function updateWeather() {
+  const temperatures = [18, 19, 20, 21, 22, 23, 24, 25];
+  const humidities = [60, 62, 65, 68, 70, 72, 75];
+  const windSpeeds = [8, 10, 12, 14, 16, 18];
+  const conditions = [
+    {en: 'Sunny', zu: 'Kulanga'},
+    {en: 'Partly Cloudy', zu: 'Kunamafu Kancane'},
+    {en: 'Cloudy', zu: 'Kunamafu'},
+    {en: 'Light Rain', zu: 'Imvula Encane'}
+  ];
+  
+  const temp = temperatures[Math.floor(Math.random() * temperatures.length)];
+  const humidity = humidities[Math.floor(Math.random() * humidities.length)];
+  const wind = windSpeeds[Math.floor(Math.random() * windSpeeds.length)];
+  const condition = conditions[Math.floor(Math.random() * conditions.length)];
+  
+  document.getElementById('temperature').textContent = `${temp}°C`;
+  document.getElementById('humidity').textContent = `${humidity}%`;
+  document.getElementById('windSpeed').textContent = `${wind} km/h`;
+  
+  const conditionElement = document.getElementById('conditions');
+  conditionElement.setAttribute('data-en', condition.en);
+  conditionElement.setAttribute('data-zu', condition.zu);
+  conditionElement.textContent = isZulu ? condition.zu : condition.en;
+}
+
+// Update weather every 30 seconds
+updateWeather();
+setInterval(updateWeather, 30000);
+
+// Add loading animation for cards
+const cards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+});
+
+cards.forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(20px)';
+  card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(card);
+});
+</script>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986fcb5cc36e7412',t:'MTc1OTE5NDE0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+<script>
+let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+  const slides = document.getElementsByClassName("slides");
+  
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+
+  slideIndex++;
+  if (slideIndex > slides.length) { slideIndex = 1; }
+
+  slides[slideIndex - 1].style.display = "block";  
+  setTimeout(showSlides, 3000); // Change image every 3 seconds
+}
+</script>
+ <script>
+    const API_KEY = "ed7716ce647a3e6db080ebc6a5180f7e";
+    const LAT = -28.0167;
+    const LON = 30.0167;
+
+    async function fetchWeather() {
+      try {
+        const currentRes = await fetch(
+          `https://api.openweathermap.org/data/2.5/weather?lat=${LAT}&lon=${LON}&units=metric&appid=${API_KEY}`
+        );
+        const currentData = await currentRes.json();
+
+        if (!currentData.main) throw new Error("No current data");
+
+        const temperature = Math.round(currentData.main.temp);
+        const weather = currentData.weather[0].description;
+        const iconCode = currentData.weather[0].icon;
+        const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+        const mainWeather = currentData.weather[0].main.toLowerCase();
+
+        const sunrise = new Date(currentData.sys.sunrise * 1000).toLocaleTimeString("en-ZA", { hour: "2-digit", minute: "2-digit" });
+        const sunset = new Date(currentData.sys.sunset * 1000).toLocaleTimeString("en-ZA", { hour: "2-digit", minute: "2-digit" });
+
+        document.getElementById("weather-name").innerText = weather;
+        document.getElementById("temperature").innerText = `${temperature}°C`;
+        document.getElementById("weather-icon").src = iconUrl;
+        document.getElementById("sunrise-time").innerText = sunrise;
+        document.getElementById("sunset-time").innerText = sunset;
+        document.getElementById("updated-time").innerText = `Updated: ${new Date().toLocaleTimeString()}`;
+        document.getElementById("local-time").innerText = `Local time: ${new Date().toLocaleString("en-ZA", { timeZone: "Africa/Johannesburg" })}`;
+
+        // 🌤 Dynamic backgrounds
+        const isDay = iconCode.includes("d");
+        let bgUrl = "";
+
+        if (!isDay) {
+          bgUrl = "https://images.unsplash.com/photo-1508264165352-258859e62245?auto=format&fit=crop&w=1920&q=80"; // night
+        } else if (mainWeather.includes("rain")) {
+          bgUrl = "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1920&q=80"; // rain
+        } else if (mainWeather.includes("cloud")) {
+          bgUrl = "https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=1920&q=80"; // cloudy
+        } else if (mainWeather.includes("clear")) {
+          bgUrl = "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80"; // sunny
+        } else {
+          bgUrl = "https://images.unsplash.com/photo-1532274402919-8ee6f3de51fc?auto=format&fit=crop&w=1920&q=80"; // fallback
+        }
+
+        document.body.style.backgroundImage = `url('${bgUrl}')`;
+
+        // Forecast
+        const forecastRes = await fetch(
+          `https://api.openweathermap.org/data/2.5/forecast?lat=${LAT}&lon=${LON}&units=metric&appid=${API_KEY}`
+        );
+        const forecastData = await forecastRes.json();
+
+        const forecastEl = document.getElementById("forecast");
+        forecastEl.innerHTML = "";
+
+        const days = {};
+        forecastData.list.forEach((item) => {
+          const date = new Date(item.dt * 1000);
+          const dayName = date.toLocaleDateString("en-US", { weekday: "short" });
+          if (!days[dayName]) days[dayName] = item;
+        });
+
+        Object.keys(days)
+          .slice(0, 7)
+          .forEach((dayName) => {
+            const item = days[dayName];
+            const icon = `https://openweathermap.org/img/wn/${item.weather[0].icon}.png`;
+            const min = Math.round(item.main.temp_min);
+            const max = Math.round(item.main.temp_max);
+
+            const div = document.createElement("div");
+            div.className = "day";
+            div.innerHTML = `
+              <span>${dayName}</span>
+              <img src="${icon}" alt="">
+              <span>${min}° / ${max}°</span>
+            `;
+            forecastEl.appendChild(div);
+          });
+      } catch (err) {
+        console.error(err);
+        document.getElementById("weather-name").innerText = "Failed to load weather";
+      }
+    }
+
+    fetchWeather();
+    setInterval(fetchWeather, 600000);
+  </script>
+
+</body>
+</html>
